@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Steigauf Brothers | Landscaping in St. Paul, MN</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Sans+3:wght@400;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green: #2d5a27;
+  --green-light: #4a8c41;
+  --gold: #c9a84c;
+  --cream: #f8f5ee;
+  --dark: #1a1a1a;
+  --gray: #666;
+}
+
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  color: var(--dark);
+  background: #fff;
+  line-height: 1.6;
+}
+
+/* NAV */
+nav {
+  background: var(--green);
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  min-height: 60px;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+nav .brand {
+  color: #fff;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+nav .nav-phone {
+  color: var(--gold);
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+nav .nav-phone:hover { color: #fff; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, var(--green) 0%, var(--green-light) 100%);
+  color: #fff;
+  text-align: center;
+  padding: 5rem 1.5rem 4rem;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+.hero h1 span { color: var(--gold); }
+.hero p {
+  font-size: 1.15rem;
+  max-width: 540px;
+  margin: 0 auto 2rem;
+  opacity: 0.9;
+}
+.btn-primary {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--dark);
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 0.9rem 2.2rem;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.btn-primary:hover { background: #d4b46a; }
+.hero-sub {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+/* TRUST BAR */
+.trust-bar {
+  background: var(--cream);
+  border-bottom: 2px solid #e8e0d0;
+  padding: 1.2rem 1.5rem;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.trust-bar .item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--green);
+}
+.trust-bar .item svg { flex-shrink: 0; }
+
+/* SERVICES */
+.services {
+  padding: 4rem 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.services h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 0.5rem;
+  color: var(--green);
+}
+.services .subtitle {
+  text-align: center;
+  color: var(--gray);
+  margin-bottom: 2.5rem;
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+.service-card {
+  border: 2px solid #e0dbd0;
+  border-radius: 8px;
+  padding: 1.75rem 1.5rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.service-card:hover {
+  border-color: var(--green-light);
+  box-shadow: 0 4px 16px rgba(45,90,39,0.1);
+}
+.service-card .icon {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+.service-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--green);
+}
+.service-card p {
+  font-size: 0.95rem;
+  color: var(--gray);
+}
+
+/* CTA SECTION */
+.cta-section {
+  background: var(--green);
+  color: #fff;
+  text-align: center;
+  padding: 4rem 1.5rem;
+}
+.cta-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.9rem;
+  margin-bottom: 1rem;
+}
+.cta-section p {
+  max-width: 480px;
+  margin: 0 auto 2rem;
+  opacity: 0.9;
+}
+.btn-outline {
+  display: inline-block;
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 0.85rem 2.2rem;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+.btn-outline:hover { background: var(--gold); color: var(--dark); }
+
+/* CONTACT */
+.contact {
+  padding: 4rem 1.5rem;
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+.contact h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: var(--green);
+  margin-bottom: 0.5rem;
+}
+.contact .subtitle { color: var(--gray); margin-bottom: 2rem; }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  text-align: left;
+}
+@media (max-width: 480px) {
+  .contact-grid { grid-template-columns: 1fr; }
+}
+.contact-item label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gray);
+  margin-bottom: 0.25rem;
+}
+.contact-item a, .contact-item span {
+  font-size: 1rem;
+  color: var(--dark);
+  text-decoration: none;
+  font-weight: 600;
+}
+.contact-item a:hover { color: var(--green); }
+
+/* FOOTER */
+footer {
+  background: var(--dark);
+  color: #aaa;
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.9rem;
+}
+footer strong { color: #fff; }
+
+/* STICKY MOBILE BAR */
+.sticky-bar {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--green);
+  z-index: 200;
+  padding: 0.85rem 1rem;
+  text-align: center;
+}
+.sticky-bar a {
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+@media (max-width: 640px) {
+  .sticky-bar { display: block; }
+  body { padding-bottom: 56px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="#">Steigauf Brothers</a>
+  <a class="nav-phone" href="tel:+16123669183">(612) 366-9183</a>
+</nav>
+
+<section class="hero">
+  <h1>St. Paul's <span>Trusted</span> Landscaping Brothers</h1>
+  <p>Serving homeowners across St. Paul with quality landscaping and lawn care — backed by 22 happy customers and counting.</p>
+  <a class="btn-primary" href="tel:+16123669183">Call Now: (612) 366-9183</a>
+  <p class="hero-sub">Free estimates &bull; St. Paul, MN &bull; Locally owned</p>
+</section>
+
+<div class="trust-bar">
+  <div class="item">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    22 Google Reviews
+  </div>
+  <div class="item">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    Family Owned
+  </div>
+  <div class="item">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    St. Paul, MN
+  </div>
+</div>
+
+<section class="services">
+  <h2>What We Do</h2>
+  <p class="subtitle">Quality outdoor work from a crew that takes pride in every yard</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="icon">🌿</div>
+      <h3>Lawn Care &amp; Maintenance</h3>
+      <p>Regular mowing, edging, and seasonal cleanup to keep your lawn looking sharp all season long.</p>
+    </div>
+    <div class="service-card">
+      <div class="icon">🌳</div>
+      <h3>Landscaping &amp; Design</h3>
+      <p>Fresh planting, bed design, and landscape improvements that add curb appeal and value to your property.</p>
+    </div>
+    <div class="service-card">
+      <div class="icon">🪨</div>
+      <h3>Hardscaping</h3>
+      <p>Patios, walkways, and retaining walls installed with care so your outdoor space is both functional and beautiful.</p>
+    </div>
+    <div class="service-card">
+      <div class="icon">❄️</div>
+      <h3>Seasonal Services</h3>
+      <p>Spring and fall cleanups, mulching, and snow removal to protect and prepare your property year-round.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>Ready to Transform Your Yard?</h2>
+  <p>Call us for a free estimate. We'll come out, look at what you need, and give you a straight answer — no pressure.</p>
+  <a class="btn-outline" href="tel:+16123669183">Get a Free Quote</a>
+</section>
+
+<section class="contact">
+  <h2>Get in Touch</h2>
+  <p class="subtitle">Reach out by phone or stop by — we're happy to help</p>
+  <div class="contact-grid">
+    <div class="contact-item">
+      <label>Phone</label>
+      <a href="tel:+16123669183">(612) 366-9183</a>
+    </div>
+    <div class="contact-item">
+      <label>Address</label>
+      <span>1645 Iglehart Ave<br>St. Paul, MN 55104</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>Steigauf Brothers</strong> &bull; St. Paul, MN &bull; (612) 366-9183 &bull; &copy; 2026
+</footer>
+
+<div class="sticky-bar">
+  <a href="tel:+16123669183">&#128222; Call Now: (612) 366-9183</a>
+</div>
+
+</body>
+</html>
